@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Calculadora de Salário</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            color: #222;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.10);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            font-size: 18px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 8px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #222;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #444;
+        }
+
+        .resultado {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            background: #f7f7f7;
+            border-radius: 10px;
+        }
+
+        .linha {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .linha:last-child {
+            border-bottom: none;
+        }
+
+        .liquido {
+            margin-top: 15px;
+            padding: 15px;
+            background: #222;
+            color: white;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .liquido strong {
+            display: block;
+            font-size: 28px;
+            margin-top: 5px;
+        }
+
+        .positivo {
+            color: green;
+        }
+
+        .negativo {
+            color: red;
+        }
+
+        .aviso {
+            font-size: 13px;
+            color: #777;
+            margin-top: 15px;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Calculadora de Salário</h1>
+
+    <p class="subtitle">
+        Comissão + DSR + Bonificações - Descontos
+    </p>
+
+    <!-- VENDAS -->
+    <h2>Vendas</h2>
+
+    <label for="vendasQ1">
+        Vendas da 1ª quinzena (R$)
+    </label>
+
+    <input
+        type="number"
+        id="vendasQ1"
+        placeholder="Ex: 50000"
+        step="0.01"
+    >
+
+    <label for="vendasQ2">
+        Vendas da 2ª quinzena (R$)
+    </label>
+
+    <input
+        type="number"
+        id="vendasQ2"
+        placeholder="Ex: 60000"
+        step="0.01"
+    >
+
+    <!-- DIAS -->
+    <h2>Dias</h2>
+
+    <label for="diasUteis">
+        Dias úteis do mês
+    </label>
+
+    <input
+        type="number"
+        id="diasUteis"
+        placeholder="Ex: 25"
+    >
+
+    <label for="dsrs">
+        Quantidade de DSRs
+    </label>
+
+    <input
+        type="number"
+        id="dsrs"
+        placeholder="Ex: 4"
+    >
+
+    <!-- BONIFICAÇÕES -->
+    <h2>Bonificações</h2>
+
+    <label for="nivelQ1">
+        Resultado da 1ª quinzena
+    </label>
+
+    <select id="nivelQ1">
+        <option value="N">N - Nenhum</option>
+        <option value="C">C - Cota (+0,5%)</option>
+        <option value="S">S - Supercota (+1%)</option>
+    </select>
+
+    <label for="nivelQ2">
+        Resultado da 2ª quinzena
+    </label>
+
+    <select id="nivelQ2">
+        <option value="N">N - Nenhum</option>
+        <option value="C">C - Cota (+0,5%)</option>
+        <option value="S">S - Supercota (+1%)</option>
+    </select>
+
+    <button onclick="calcular()">
+        CALCULAR SALÁRIO
+    </button>
+
+
+    <!-- RESULTADO -->
+
+    <div class="resultado" id="resultado">
+
+        <h2>Resumo</h2>
+
+        <div class="linha">
+            <span>Vendas 1ª quinzena</span>
+            <strong id="rVendasQ1"></strong>
+        </div>
+
+        <div class="linha">
+            <span>Vendas 2ª quinzena</span>
+            <strong id="rVendasQ2"></strong>
+        </div>
+
+        <div class="linha">
+            <span>Vendas totais</span>
+            <strong id="rVendasTotal"></strong>
+        </div>
+
+
+        <h2>Comissão</h2>
+
+        <div class="linha">
+            <span>Comissão (3,5%)</span>
+            <strong id="rComissao"></strong>
+        </div>
+
+        <div class="linha">
+            <span>DSR</span>
+            <strong id="rDsr"></strong>
+        </div>
+
+        <div class="linha">
+            <span>Base salarial</span>
+            <strong id="rBase"></strong>
+        </div>
+
+
+        <h2>Bonificações</h2>
+
+        <div class="linha">
+            <span>1ª quinzena</span>
+            <strong id="rBonusQ1"></strong>
+        </div>
+
+        <div class="linha">
+            <span>2ª quinzena</span>
+            <strong id="rBonusQ2"></strong>
+        </div>
+
+        <div class="linha">
+            <span>Total de bônus</span>
+            <strong id="rBonusTotal"></strong>
+        </div>
+
+
+        <h2>Descontos</h2>
+
+        <div class="linha">
+            <span>INSS</span>
+            <strong class="negativo" id="rInss"></strong>
+        </div>
+
+        <div class="linha">
+            <span>Vale-transporte</span>
+            <strong class="negativo" id="rVT"></strong>
+        </div>
+
+        <div class="linha">
+            <span>Sindicato</span>
+            <strong class="negativo" id="rSindicato"></strong>
+        </div>
+
+
+        <div class="liquido">
+
+            SALÁRIO LÍQUIDO
+
+            <strong id="rLiquido"></strong>
+
+        </div>
+
+        <p class="aviso">
+            Comissão: 3,5% das vendas.<br>
+            Cota: +0,5% da venda da quinzena.<br>
+            Supercota: +1% da venda da quinzena.<br>
+            VT limitado a R$ 260,00.<br>
+            Sindicato: R$ 30,00.
+        </p>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function calcularINSS(base) {
+
+    const faixas = [
+        [1518.00, 0.075],
+        [2793.88, 0.09],
+        [4190.83, 0.12],
+        [8157.41, 0.14]
+    ];
+
+    let inss = 0;
+    let anterior = 0;
+
+    for (const [teto, aliquota] of faixas) {
+
+        if (base > teto) {
+
+            inss += (teto - anterior) * aliquota;
+
+            anterior = teto;
+
+        } else {
+
+            inss += (base - anterior) * aliquota;
+
+            return Math.round(inss * 100) / 100;
+        }
+    }
+
+    return Math.round(inss * 100) / 100;
+}
+
+
+function dinheiro(valor) {
+
+    return valor.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    });
+
+}
+
+
+function calcular() {
+
+    // ENTRADAS
+
+    const vendasQ1 =
+        parseFloat(document.getElementById("vendasQ1").value) || 0;
+
+    const vendasQ2 =
+        parseFloat(document.getElementById("vendasQ2").value) || 0;
+
+    const diasUteis =
+        parseInt(document.getElementById("diasUteis").value) || 0;
+
+    const dsrs =
+        parseInt(document.getElementById("dsrs").value) || 0;
+
+    const nivelQ1 =
+        document.getElementById("nivelQ1").value;
+
+    const nivelQ2 =
+        document.getElementById("nivelQ2").value;
+
+
+    // VENDAS
+
+    const vendasTotal =
+        vendasQ1 + vendasQ2;
+
+
+    // COMISSÃO
+
+    const comissao =
+        vendasTotal * 0.035;
+
+
+    // DSR
+
+    let dsr = 0;
+
+    if (diasUteis > 0) {
+
+        dsr =
+            (comissao / diasUteis) * dsrs;
+
+    }
+
+
+    // BASE
+
+    const base =
+        comissao + dsr;
+
+
+    // BONUS
+
+    let bonusQ1 = 0;
+    let bonusQ2 = 0;
+
+
+    if (nivelQ1 === "C") {
+
+        bonusQ1 =
+            vendasQ1 * 0.005;
+
+    }
+
+    else if (nivelQ1 === "S") {
+
+        bonusQ1 =
+            vendasQ1 * 0.01;
+
+    }
+
+
+    if (nivelQ2 === "C") {
+
+        bonusQ2 =
+            vendasQ2 * 0.005;
+
+    }
+
+    else if (nivelQ2 === "S") {
+
+        bonusQ2 =
+            vendasQ2 * 0.01;
+
+    }
+
+
+    const bonusTotal =
+        bonusQ1 + bonusQ2;
+
+
+    // DESCONTOS
+
+    const inss =
+        calcularINSS(base);
+
+
+    const valeTransporte =113
+
+
+    const sindicato =
+        30;
+
+
+    // SALÁRIO LÍQUIDO
+
+    const liquido =
+        base
+        - inss
+        - valeTransporte
+        - sindicato
+        + bonusTotal;
+
+
+    // RESULTADOS
+
+    document.getElementById("rVendasQ1").textContent =
+        dinheiro(vendasQ1);
+
+    document.getElementById("rVendasQ2").textContent =
+        dinheiro(vendasQ2);
+
+    document.getElementById("rVendasTotal").textContent =
+        dinheiro(vendasTotal);
+
+
+    document.getElementById("rComissao").textContent =
+        dinheiro(comissao);
+
+    document.getElementById("rDsr").textContent =
+        dinheiro(dsr);
+
+    document.getElementById("rBase").textContent =
+        dinheiro(base);
+
+
+    document.getElementById("rBonusQ1").textContent =
+        dinheiro(bonusQ1);
+
+    document.getElementById("rBonusQ2").textContent =
+        dinheiro(bonusQ2);
+
+    document.getElementById("rBonusTotal").textContent =
+        dinheiro(bonusTotal);
+
+
+    document.getElementById("rInss").textContent =
+        "- " + dinheiro(inss);
+
+    document.getElementById("rVT").textContent =
+        "- " + dinheiro(valeTransporte);
+
+    document.getElementById("rSindicato").textContent =
+        "- " + dinheiro(sindicato);
+
+
+    document.getElementById("rLiquido").textContent =
+        dinheiro(liquido);
+
+
+    // MOSTRAR RESULTADO
+
+    document.getElementById("resultado").style.display =
+        "block";
+
+
+    // ROLAR ATÉ RESULTADO
+
+    document.getElementById("resultado").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+</script>
+
+</body>
+</html>
