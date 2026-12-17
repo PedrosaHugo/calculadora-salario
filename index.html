@@ -209,7 +209,13 @@
 </head>
 
 <body>
+
+
     <audio id="musicaNatal" src="./jingle-bells-calm.mp3" loop></audio>
+
+<button id="botaoMusica" onclick="alternarMusica()" style="position:fixed; bottom:15px; right:15px; width:auto; padding:12px; z-index:20; background:#165b3b;">
+♫ Ligar música
+</button>
 
 <div class="container">
 
@@ -613,8 +619,27 @@ function calcular() {
 
 }
 
-</script>
-const musicaNatal = document.getElementById("musicaNatal");
+    const musicaNatal = document.getElementById("musicaNatal");
 musicaNatal.volume = 0.30;
+
+function alternarMusica() {
+    const botao = document.getElementById("botaoMusica");
+
+    if (musicaNatal.paused) {
+        musicaNatal.play()
+            .then(() => {
+                botao.textContent = "♫ Desligar música";
+            })
+            .catch(() => {
+                alert("Não consegui carregar a música. Confira o arquivo MP3 no GitHub.");
+            });
+    } else {
+        musicaNatal.pause();
+        botao.textContent = "♫ Ligar música";
+    }
+}
+
+</script>
+
 </body>
 </html>
