@@ -22,216 +22,190 @@
     </title>
 
     <style>
-
-        .luzes {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 35px;
-    z-index: 20;
-    pointer-events: none;
-    background:
-        radial-gradient(circle, #ff3333 4px, transparent 5px)
-        0 0 / 60px 35px repeat-x,
-        radial-gradient(circle, #ffe066 4px, transparent 5px)
-        30px 0 / 60px 35px repeat-x;
-    animation: piscar 1s infinite alternate;
-}
-
-@keyframes piscar {
-    from { opacity: 0.55; }
-    to { opacity: 1; }
-}
-
-        /* Detalhes de Natal */
-.container {
-    border: 2px solid #d4af37;
-    position: relative;
-}
-
-/* Título */
-h1 {
-    color: #165b3b;
-}
-
-/* Subtítulos */
-h2 {
-    color: #a32626;
-}
-
-/* Botão */
-button {
-    background: #a32626;
-}
-
-button:hover {
-    background: #741919;
-}
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-       body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(
-        135deg,
-        #092e24,
-        #145c3b,
-        #092e24
-    );
-    color: #222;
-    padding: 20px;
-    min-height: 100vh;
-}
-
-        .container {
-            max-width: 600px;
-            margin: auto;
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.10);
-        }
-
-        h1 {
-            text-align: center;
-            margin-bottom: 10px;
-        }
-
-        .subtitle {
-            text-align: center;
-            color: #666;
-            margin-bottom: 25px;
-        }
-
-        h2 {
-            font-size: 18px;
-            margin-top: 25px;
-            margin-bottom: 15px;
-            border-bottom: 1px solid #ddd;
-            padding-bottom: 8px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 6px;
-            font-weight: bold;
-        }
-
-        input, select {
-            width: 100%;
-            padding: 12px;
-            margin-bottom: 15px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            font-size: 16px;
-        }
-
-        button {
-            width: 100%;
-            padding: 14px;
-            background: #222;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 17px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 10px;
-        }
-
-        button:hover {
-            background: #444;
-        }
-
-        .resultado {
-            display: none;
-            margin-top: 30px;
-            padding: 20px;
-            background: #f7f7f7;
-            border-radius: 10px;
-        }
-
-        .linha {
-            display: flex;
-            justify-content: space-between;
-            padding: 8px 0;
-            border-bottom: 1px solid #ddd;
-        }
-
-        .linha:last-child {
-            border-bottom: none;
-        }
-
-        .liquido {
-            margin-top: 15px;
-            padding: 15px;
-            background: #222;
-            color: white;
-            border-radius: 10px;
-            text-align: center;
-        }
-
-        .liquido strong {
-            display: block;
-            font-size: 28px;
-            margin-top: 5px;
-        }
-
-        .positivo {
-            color: green;
-        }
-
-        .negativo {
-            color: red;
-        }
-
-        .aviso {
-            font-size: 13px;
-            color: #777;
-            margin-top: 15px;
-            line-height: 1.4;
-        }
-    </style>
-    /* FUNDO NATALINO */
-body {
-    background: linear-gradient(
-        135deg,
-        #061f19,
-        #12452f,
-        #071f19
-    );
-    min-height: 100vh;
-    overflow-x: hidden;
-}
-
-/* NEVE */
-.snow {
-    position: fixed;
-    top: -10px;
-    color: white;
-    font-size: 18px;
-    pointer-events: none;
-    z-index: 10;
-    animation: snowfall linear infinite;
-}
-
-@keyframes snowfall {
-    0% {
-        transform: translateY(-10px) translateX(0);
-        opacity: 0;
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
     }
-    15% {
-        opacity: 0.9;
+
+    body {
+        font-family: Arial, sans-serif;
+        background:
+            radial-gradient(ellipse at 50% 0%, rgba(35, 105, 68, 0.55), transparent 55%),
+            linear-gradient(135deg, #061b16, #103d2b 50%, #061b16);
+        color: #222;
+        padding: 20px;
+        min-height: 100vh;
+        overflow-x: hidden;
+        position: relative;
     }
-    100% {
-        transform: translateY(110vh) translateX(80px);
-        opacity: 0;
+
+    /* Luzes natalinas no alto da página */
+    body::before {
+        content: "";
+        position: fixed;
+        z-index: 5;
+        pointer-events: none;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 38px;
+        background:
+            radial-gradient(circle, #ff5555 0 4px, transparent 5px) 0 12px / 72px 30px repeat-x,
+            radial-gradient(circle, #ffe28a 0 4px, transparent 5px) 36px 12px / 72px 30px repeat-x,
+            linear-gradient(180deg, rgba(8, 25, 19, 0.9), transparent);
+        filter: drop-shadow(0 0 5px rgba(255, 220, 120, 0.45));
+        animation: luzesNatal 1.8s ease-in-out infinite alternate;
     }
-}
+
+    /* Neve decorativa no fundo, sem bloquear os campos */
+    body::after {
+        content: "";
+        position: fixed;
+        inset: -100px 0 0;
+        z-index: 4;
+        pointer-events: none;
+        background-image:
+            radial-gradient(2px 2px at 35px 45px, rgba(255,255,255,.9) 98%, transparent),
+            radial-gradient(3px 3px at 115px 135px, rgba(255,255,255,.75) 98%, transparent),
+            radial-gradient(2px 2px at 195px 85px, rgba(255,255,255,.8) 98%, transparent),
+            radial-gradient(3px 3px at 275px 185px, rgba(255,255,255,.7) 98%, transparent),
+            radial-gradient(2px 2px at 345px 35px, rgba(255,255,255,.85) 98%, transparent);
+        background-size: 380px 230px;
+        animation: neveCaindo 16s linear infinite;
+        opacity: 0.75;
+    }
+
+    @keyframes neveCaindo {
+        from { transform: translateY(-100px); }
+        to   { transform: translateY(230px); }
+    }
+
+    @keyframes luzesNatal {
+        from { opacity: 0.65; }
+        to   { opacity: 1; }
+    }
+
+    .container {
+        max-width: 600px;
+        margin: 25px auto 0;
+        background: #fff;
+        padding: 30px;
+        border: 2px solid #c9a64b;
+        border-radius: 15px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.28);
+        position: relative;
+        z-index: 6;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 10px;
+        color: #165b3b;
+    }
+
+    .subtitle {
+        text-align: center;
+        color: #666;
+        margin-bottom: 25px;
+    }
+
+    h2 {
+        font-size: 18px;
+        margin-top: 25px;
+        margin-bottom: 15px;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 8px;
+        color: #a32626;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: bold;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 16px;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        background: #a32626;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background: #741919;
+    }
+
+    .resultado {
+        display: none;
+        margin-top: 30px;
+        padding: 20px;
+        background: #f7f7f7;
+        border-radius: 10px;
+    }
+
+    .linha {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .linha:last-child {
+        border-bottom: none;
+    }
+
+    .liquido {
+        margin-top: 15px;
+        padding: 15px;
+        background: #222;
+        color: white;
+        border-radius: 10px;
+        text-align: center;
+    }
+
+    .liquido strong {
+        display: block;
+        font-size: 28px;
+        margin-top: 5px;
+    }
+
+    .positivo {
+        color: green;
+    }
+
+    .negativo {
+        color: red;
+    }
+
+    .aviso {
+        font-size: 13px;
+        color: #777;
+        margin-top: 15px;
+        line-height: 1.4;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        body::before, body::after {
+            animation: none;
+        }
+    }
+</style>
 </head>
 
 <body>
