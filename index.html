@@ -175,6 +175,42 @@ button:hover {
             line-height: 1.4;
         }
     </style>
+    /* FUNDO NATALINO */
+body {
+    background: linear-gradient(
+        135deg,
+        #061f19,
+        #12452f,
+        #071f19
+    );
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* NEVE */
+.snow {
+    position: fixed;
+    top: -10px;
+    color: white;
+    font-size: 18px;
+    pointer-events: none;
+    z-index: 10;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-10px) translateX(0);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateY(110vh) translateX(80px);
+        opacity: 0;
+    }
+}
 </head>
 
 <body>
